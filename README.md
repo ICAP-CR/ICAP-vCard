@@ -71,7 +71,7 @@ ICAP-vCard/
    ```bash
    npm run dev
    ```
-   Se abre en `http://localhost:5173/ICAP-vCard/` (la ruta base es la misma que en GitHub Pages).
+   Se abre en `http://localhost:5173/`.
 
 3. **Compilar para producción:**
    ```bash
@@ -82,18 +82,19 @@ ICAP-vCard/
 
 ## 🌐 Publicación
 
-El sitio está en **https://yocxanychaves.github.io/ICAP-vCard/**. Cada push a `main` lo
+El sitio está en **https://icap-cr.github.io/ICAP-vCard/**. Cada push a `main` lo
 vuelve a compilar y publicar solo (`.github/workflows/deploy.yml`, GitHub Actions → Pages).
-Si algún día cambia el nombre del repo, hay que cambiar también `base` en `vite.config.js`.
+Las rutas son relativas (`base: './'`): el contenido de `dist/` funciona en cualquier
+hosting estático (cPanel, IIS, Apache, Nginx), en la raíz de un dominio o en una subcarpeta.
 
 **Links de entrada** (p. ej. desde la página oficial del ICAP):
 
-- **https://yocxanychaves.github.io/ICAP-vCard/** → abre en Asistencia Técnica (Hero principal).
-- **https://yocxanychaves.github.io/ICAP-vCard/docencia/** → abre en Docencia.
+- **https://icap-cr.github.io/ICAP-vCard/** → abre en Asistencia Técnica (Hero principal).
+- **https://icap-cr.github.io/ICAP-vCard/docencia/** → abre en Docencia.
 
 Es el mismo brochure con el switch de siempre; al cambiar de departamento la dirección del
 navegador se actualiza sola. Al compilar, `vite.config.js` copia `index.html` a
-`docencia/index.html` para que Pages sirva esa ruta.
+`docencia/index.html` para que el servidor sirva esa ruta.
 
 ---
 

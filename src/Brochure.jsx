@@ -39,8 +39,12 @@ import icapLogoMark from './assets/icap-logo-mark.png';
 //   <base>docencia/   → arranca en Docencia
 // Es el mismo brochure con el switch de siempre: sólo cambia el
 // departamento inicial. En el build, vite.config.js copia index.html a
-// docencia/index.html para que GitHub Pages sirva esa ruta.
-const BASE = import.meta.env.BASE_URL; // '/ICAP-vCard/'
+// docencia/index.html para que el servidor sirva esa ruta.
+// La raíz se calcula desde la dirección actual, así el sitio funciona en
+// cualquier dominio o carpeta donde se publique.
+const BASE = window.location.pathname
+  .replace(/index\.html$/, '')
+  .replace(/docencia\/?$/, '');
 const DOCENCIA_PATH = `${BASE}docencia/`;
 // Secciones que se ajustan a la pantalla sin scroll (ver "Ajuste a
 // pantalla" dentro del componente).
